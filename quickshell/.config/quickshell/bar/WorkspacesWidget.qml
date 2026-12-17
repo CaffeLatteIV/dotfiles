@@ -9,7 +9,8 @@ import Quickshell.Hyprland
 // it actually lives on THIS screen's monitor:
 //   - the currently active workspace gets a solid Tokyo Night blue pill,
 //   - any occupied workspace (has windows) gets a soft purple highlight,
-//   - everything else (empty, or sitting on the other monitor) renders dim.
+//   - a workspace sitting on the OTHER monitor gets a soft gold wash,
+//   - everything else (empty, or not created yet) renders dim.
 // Clicking a workspace switches to it (creating it if it doesn't exist yet).
 Row {
     id: root
@@ -46,6 +47,8 @@ Row {
             readonly property bool occupied: onMonitor && workspace.toplevels != null && workspace.toplevels.values.length > 0
             // Active only when it's this monitor's current workspace.
             readonly property bool isActive: onMonitor && workspace.active
+            // Exists but lives on the other monitor (has windows there or not).
+            readonly property bool onAnotherMonitor: workspace != null && workspace.monitor != null && root.monitor != null && workspace.monitor !== root.monitor
 
             width: 26
             height: 24
@@ -54,10 +57,12 @@ Row {
                 id: pill
                 anchors.fill: parent
                 radius: 4
-                // Active = solid accent blue; occupied = soft purple wash
-                // (less prominent); hover = faded bg; otherwise transparent.
+                // Active = solid accent blue; occupied = soft purple wash;
+                // other-monitor = soft gold wash (less prominent);
+                // hover = faded bg; otherwise transparent.
                 color: isActive ? "#7aa2f7"
                      : occupied ? "#50c6a0f6"
+                     : onAnotherMonitor ? "#e0af6840"
                      : (wsHover.containsMouse ? "#414868" : "transparent")
             }
 
@@ -65,9 +70,11 @@ Row {
                 anchors.centerIn: parent
                 text: wsId
                 // Active = dark text on blue; occupied = purple text on the
-                // soft wash; hover = accent blue; else dim.
+                // soft wash; other-monitor = gold text; hover = accent blue;
+                // else dim.
                 color: isActive ? "#1a1b26"
                      : occupied ? "#c6a0f6"
+                     : onAnotherMonitor ? "#e0af68"
                      : (wsHover.containsMouse ? "#7aa2f7" : "#545c7e")
                 font.pixelSize: 14
                 font.bold: isActive

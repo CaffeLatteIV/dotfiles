@@ -13,6 +13,9 @@ hl.config({
 		disable_logs = true,
 		gl_debugging = false,
 	},
+	cursor = {
+		no_hardware_cursors = 1,
+	},
 })
 hl.window_rule({
 	match = { class = "^(clipse)$" },
@@ -98,13 +101,13 @@ hl.config({
 		window_direction_monitor_fallback = true,
 	},
 })
-
 -- Autostart
 hl.on("hyprland.start", function()
-	-- 	hl.exec_cmd("~/.config/hypr/scripts/wallpaper_slideshow.sh") -- ora e' un proc su systemd
+	hl.exec_cmd("dbus-update-activation-environment --systemd --all")
 	hl.exec_cmd("hyprpm reload -n")
 	hl.exec_cmd("hypridle")
 	hl.exec_cmd("quickshell")
 	hl.exec_cmd("clipse -listen")
 	hl.exec_cmd("hyprpaper")
+	hl.exec_cmd("$HOME/.local/bin/change-wallpaper.sh")
 end)

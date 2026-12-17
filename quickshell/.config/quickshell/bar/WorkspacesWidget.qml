@@ -9,7 +9,8 @@ import Quickshell.Hyprland
 // it actually lives on THIS screen's monitor:
 //   - the currently active workspace gets a solid Tokyo Night blue pill,
 //   - any occupied workspace (has windows) gets a soft purple highlight,
-//   - a workspace sitting on the OTHER monitor gets a soft gold wash,
+//   - a workspace sitting on the OTHER monitor gets a soft Catppuccin yellow
+//     wash,
 //   - everything else (empty, or not created yet) renders dim.
 // Clicking a workspace switches to it (creating it if it doesn't exist yet).
 Row {
@@ -58,11 +59,11 @@ Row {
                 anchors.fill: parent
                 radius: 4
                 // Active = solid accent blue; occupied = soft purple wash;
-                // other-monitor = soft gold wash (less prominent);
+                // other-monitor = soft Catppuccin yellow wash (less prominent);
                 // hover = faded bg; otherwise transparent.
                 color: isActive ? "#7aa2f7"
                      : occupied ? "#50c6a0f6"
-                     : onAnotherMonitor ? "#e0af6840"
+                     : onAnotherMonitor ? "#50eed49f"
                      : (wsHover.containsMouse ? "#414868" : "transparent")
             }
 
@@ -70,11 +71,11 @@ Row {
                 anchors.centerIn: parent
                 text: wsId
                 // Active = dark text on blue; occupied = purple text on the
-                // soft wash; other-monitor = gold text; hover = accent blue;
-                // else dim.
+                // soft wash; other-monitor = Catppuccin yellow text;
+                // hover = accent blue; else dim.
                 color: isActive ? "#1a1b26"
                      : occupied ? "#c6a0f6"
-                     : onAnotherMonitor ? "#e0af68"
+                     : onAnotherMonitor ? "#eed49f"
                      : (wsHover.containsMouse ? "#7aa2f7" : "#545c7e")
                 font.pixelSize: 14
                 font.bold: isActive

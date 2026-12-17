@@ -19,7 +19,12 @@ Guidance for AI agents and contributors working on this Quickshell status bar.
 
 - **Palette** (Tokyo Night): text `#c0caf5`, inactive `#545c7e`, accent blue
   `#7aa2f7`, green `#9ece6a`, red `#f7768e`, orange `#ff9e64`, gold `#e0af68`,
-  background `#1a1b26`. Keep widgets on-palette.
+  background `#1a1b26`. Keep widgets on-palette. (`WorkspacesWidget` also uses
+  Catppuccin Macchiato: mauve `#c6a0f6` for occupied, yellow `#eed49f` for
+  other-monitor workspaces.)
+- **QML color strings are `#AARRGGBB` — alpha FIRST**, not `#RRGGBBAA`.
+  E.g. `"#50c6a0f6"` is alpha-0x50 mauve, not teal. Check a wash's real look
+  by blending it over `#1a1b26` (or screenshotting the bar) before trusting it.
 - **Data pattern:** `Process { command: [...]; running: true; stdout:
   StdioCollector { onStreamFinished: ... } }` plus a repeating `Timer` to
   re-trigger `running = true`. Prefer shell commands that are cheap and reliable.
